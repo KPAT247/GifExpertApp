@@ -1,15 +1,17 @@
 import React, { useState } from 'react'
-import { mockGifs } from './mock-data/gifs.mock';
+
 import { CustomHeader } from './shared/components/CustomHeader';
 import { SearchBar } from './shared/components/SearchBar';
 import { PreaviousSearches } from './gifs/components/PreaviousSearches';
 import { GifsList } from './gifs/components/GifsList';
 import { getGifsByQuery } from './gifs/actions/get-gifs-by-query.action';
+import type { Gif } from './gifs/interfaces/gif.interfaces';
 
 
 export const GifsApp = () => {
 
-  const [previousTerms, setPreviousTerms] = useState(['dragon ball z'])
+  const [previousTerms, setPreviousTerms] = useState<string[]>([])
+  const [gifs, setGifs] = useState<Gif[]>([]);
 
   const handleTermClicked = (term: string) => {
     console.log({term});
@@ -26,7 +28,7 @@ export const GifsApp = () => {
 
     const gifs = await getGifsByQuery(query);
 
-    console.log({gifs});
+    setGifs(gifs);
   }
    return (
     <>
@@ -42,7 +44,7 @@ export const GifsApp = () => {
         <PreaviousSearches searches={previousTerms} onLabelClicked={handleTermClicked}/>
 
         {/* Gifs */}
-        <GifsList gifs={mockGifs}/>
+        <GifsList gifs={gifs}/>
     </>
   )
   
