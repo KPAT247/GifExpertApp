@@ -1,20 +1,10 @@
-import React, { useState } from 'react'
+
+import { useCounter } from '../hooks/useCounter';
 
 export const MyCounterApp = () => {
 
-    const [counter, setcounter] = useState(5)
+  const { counter, handleAdd, handleReset, handleSubtract } = useCounter(5)
 
-    const handleAdd = () => {
-        setcounter(counter +1);
-    }
-
-    const handleSubtract = () => {
-        setcounter((prevState) => prevState -1);
-    }
-
-    const handleReset = () => {
-        setcounter(5);
-    }
 
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
