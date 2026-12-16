@@ -3,7 +3,7 @@ import { useCounter } from "./useCounter";
 import { act, renderHook } from "@testing-library/react";
 
 
-describe('useConter', () => {
+describe('useCounter', () => {
     test('should initialized with default value of 10', () => {
 
         const { result } = renderHook(() => useCounter() );
@@ -27,6 +27,32 @@ describe('useConter', () => {
        
 
         expect(result.current.counter).toBe(11);
-    })
+    });
+
+    
+    test('should decrement counter when handleSubtract is called', () => {
+        const { result } = renderHook(() => useCounter());
+
+        act(() => {
+            result.current.handleSubtract();
+        })
+       
+
+        expect(result.current.counter).toBe(9);
+    });
+
+    test('should reset to initialValue the counter when handleReset is called', () =>{
+        const { result } = renderHook(() => useCounter());
+
+        act(() => {
+            result.current.handleAdd();
+        })
+
+        act(() => {
+            result.current.handleReset();
+        })
+
+        expect(result.current.counter).toBe(10);
+    });
 
 })
