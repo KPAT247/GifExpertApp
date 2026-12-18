@@ -37,5 +37,4 @@ describe('MyCounterApp', () => {
 
     expect(labelH1.innerHTML).toContain('counter: 9');
   });
-
 });
