@@ -81,7 +81,5 @@ describe('getGifsByQuery', () => {
         expect(consoleErrorSpy).toHaveBeenCalled();
         expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
         expect(consoleErrorSpy).toHaveBeenCalledWith( expect.anything());
-
-
     });
 });

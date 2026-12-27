@@ -39,8 +39,8 @@ export const useGifs = () => {
 
     return {
         gifs,
-
         previousTerms,
+      
         handleTermClicked,
         handleSearch,
     }
